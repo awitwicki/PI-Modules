@@ -79,7 +79,8 @@ scripts/sign.sh SatVsLum --xssk-file=/path/outside/repo/key.xssk
 
 The module ends up in `modules/SatVsLum/bin/macosx/arm64/SatVsLum-pxm.dylib`.
 In PixInsight: **Process > Modules > Install Modules...**, select that
-directory, Search, Install. Only macOS on Apple Silicon has been built so far.
+directory, Search, Install. On Windows: `.\build.ps1 -Module SatVsLum`; the module
+is `modules\SatVsLum\bin\windows\x64\SatVsLum-pxm.dll`.
 
 ## Layout
 

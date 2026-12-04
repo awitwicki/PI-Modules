@@ -65,7 +65,7 @@ String SatVsLumModule::OriginalFileName() const
 #ifdef __PCL_MACOSX
    return "SatVsLum-pxm.dylib";
 #else
-   return "SatVsLum-pxm.so";
+   return "SatVsLum-pxm.dll";
 #endif
 }
 

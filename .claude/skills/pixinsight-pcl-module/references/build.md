@@ -62,8 +62,7 @@ platforms in its `PLATFORMS`, and uploads the unsigned modules as
 changing it or the shared build files, run `./build.sh templates/module`
 locally. Modules with `ONNX="yes"` are
 skipped: they need the ONNX Runtime library of an installed PixInsight.
-A module whose `PLATFORMS` lacks `windows-x64` has simply not been tried
-there: add it and let CI answer. The Windows scripts cannot be run on a Mac,
+The Windows scripts cannot be run on a Mac,
 so after changing `build.ps1`, `scripts/*.ps1` or the MSVC branch of
 `cmake/PixInsightModule.cmake`, the Windows CI job is the only check.
 

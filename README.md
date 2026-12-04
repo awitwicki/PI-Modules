@@ -6,7 +6,7 @@ repository and installed from one address.
 | Module | What it does | Platforms |
 | --- | --- | --- |
 | [Repatch](modules/Repatch/) | Content-aware fill: paint over a defect and it is filled with matching sky | macOS (Apple Silicon), Windows x64 |
-| [SatVsLum](modules/SatVsLum/) | Saturation as a function of lightness, drawn as a curve | macOS (Apple Silicon); not released yet |
+| [SatVsLum](modules/SatVsLum/) | Saturation as a function of lightness, drawn as a curve | macOS (Apple Silicon), Windows x64; not released yet |
 
 ## Install
 

@@ -52,6 +52,10 @@
         {
           "id": "macosx-arm64",
           "label": "macOS, Apple Silicon"
+        },
+        {
+          "id": "windows-x64",
+          "label": "Windows, x64"
         }
       ],
       "coreVersions": "1.9.6:1.9.6",
