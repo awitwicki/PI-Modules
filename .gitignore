@@ -1,0 +1,40 @@
+# --- build output and packages (per module) ---
+build/
+bin/
+dist/
+# PCL checkout (scripts/fetch_pcl.sh): fetched, has its own license
+/PCL/
+# ONNX Runtime headers (scripts/fetch_ort_headers.sh) and model weights
+/third_party/
+*.onnx
+.venv/
+__pycache__/
+
+# --- signing material and secrets: never commit ---
+*.xssk
+# module signatures stay local; signed packages in site/ carry their own copy
+*.xsgn
+*.pem
+*.p12
+*.key
+*password*
+*passwork*
+.env
+.env.*
+
+# --- local machine files ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.mov
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+/docs/superpowers/
+
+# --- the repositories this one was assembled from (local copies, with their
+# --- own git history and build trees). Delete them when no longer needed.
+/Repatch/
+/Repatch-*/
+/PI-module-claude-starter/

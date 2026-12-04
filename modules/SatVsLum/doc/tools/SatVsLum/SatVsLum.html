@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+   <title>PixInsight Reference Documentation | SatVsLum</title>
+   <meta name="keywords" content="saturation, luminance, lightness, curve, color noise, color saturation" />
+   <meta name="author" content="A. Witwicki" />
+   <meta name="description" content="Changes color saturation as a function of lightness with a curve." />
+   <meta name="generator" content="Hand-written in the PixInsight Documentation Compiler output format (PIToolDoc)" />
+   <meta name="pidoc-document-class" content="PIToolDoc" />
+   <script type="text/javascript" src="../../pidoc/scripts/pidoc-utility.js"></script>
+   <link type="text/css" href="../../pidoc/css/pidoc-common.css" rel="stylesheet" />
+   <link type="text/css" href="../../pidoc/css/pidoc-highlight.css" rel="stylesheet" />
+   <link type="text/css" href="../../pidoc/css/pidoc-tool.css" rel="stylesheet" />
+</head>
+<body>
+<script type="text/javascript">
+   pidoc_generateDynamicContents();
+</script>
+
+<h1>SatVsLum</h1>
+<hr class="separator"/>
+
+<div id="brief"><p>Changes color saturation as a function of lightness with a curve.</p></div>
+<div id="categories"><p><strong>Categories:</strong> IntensityTransformations</p></div>
+<div id="keywords"><p><strong>Keywords:</strong> saturation, luminance, lightness, curve, color noise, color saturation</p></div>
+
+<div class="pidoc_section" id="__Description__">
+   <h3 class="pidoc_sectionTitle">1&emsp;Description</h3>
+   <div id="Description">
+<p>SatVsLum multiplies the saturation of every pixel by a factor that depends on the lightness of that pixel. The factor is drawn as a curve. It does in one step what otherwise takes a luminance mask plus a saturation tool: mute the color noise of the background, lift the color of the mid-tones, protect the bright cores of stars.</p>
+<p>The curve is meant for stretched (non-linear) color images. In a linear image nearly everything sits at the far left of the lightness axis.</p>
+   </div>
+</div>
+
+<div class="pidoc_section" id="__Usage__">
+   <h3 class="pidoc_sectionTitle">2&emsp;Usage</h3>
+   <div id="Usage">
+<p>The horizontal axis is the lightness of a pixel (CIE L* in the RGB working space of the image), black on the left and white on the right. The vertical axis is the factor the saturation is multiplied by: the bright horizontal line is 1 (no change) and the bottom is 0 (gray).</p>
+<dl class="pidoc_list">
+<dt><p>Curve editor</p></dt>
+<dd><p>Click on the curve to add a control point and drag it. Hold Shift to move a point vertically only. Right-click a point to delete it. The two end points stay at lightness 0 and 1 and move vertically only.</p></dd>
+<dt><p>RGB, R, G, B</p></dt>
+<dd><p>Select the curve being edited: the main curve, which applies to all colors, or the curve for reds, greens or blues. The other curves are drawn thinner in their own color, and only if they have been changed.</p></dd>
+<dt><p>Lum, Sat</p></dt>
+<dd><p>Lightness and saturation factor of the selected point. Both accept typed values; the factor can be up to 8.</p></dd>
+<dt><p>Range</p></dt>
+<dd><p>The top of the vertical axis: 2, 4 or 8.</p></dd>
+<dt><p>Real-Time Preview</p></dt>
+<dd><p>Shows the result while a point is dragged.</p></dd>
+<dt><p>Readout</p></dt>
+<dd><p>Press and hold the mouse button on an image: a line in the editor marks the lightness of the pixel under the cursor, so you can see where on the curve it sits.</p></dd>
+</dl>
+<p>Apply the process to the active view, or drag the instance onto an image. Masks work as with any other process.</p>
+   </div>
+</div>
+
+<div class="pidoc_section" id="__Algorithm__">
+   <h3 class="pidoc_sectionTitle">3&emsp;What is computed</h3>
+   <div id="Algorithm">
+<p>Each pixel is converted from RGB to hue, saturation and value plus CIE L*. The saturation S becomes clamp(S &times; curve(L*), 0, 1), and the pixel is converted back with the same hue, value and lightness. Pixels where the curve is 1 are not touched at all. Hue is never changed.</p>
+<p>With the R, G and B curves the factor is main(L*) &times; (wR &times; red(L*) + wG &times; green(L*) + wB &times; blue(L*)). The weights depend on the hue of the pixel: 1 at the primary color, falling linearly to 0 at the two other primaries, and always adding up to 1. A pure red pixel follows the red curve only; a yellow one follows the red and green curves half and half.</p>
+<p>Each curve is a monotone cubic through its control points: smooth, and it never overshoots them.</p>
+   </div>
+</div>
+
+<div class="pidoc_section" id="__Scripting__">
+   <h3 class="pidoc_sectionTitle">4&emsp;Scripting</h3>
+   <div id="Scripting">
+<p>The table parameters <em>curve</em>, <em>curveR</em>, <em>curveG</em> and <em>curveB</em> hold rows of [lightness, factor]. Rows may come in any order. A curve without points at lightness 0 and 1 is extended with the value of its nearest point.</p>
+   </div>
+</div>
+
+<div class="pidoc_section" id="__Network_and_files__">
+   <h3 class="pidoc_sectionTitle">5&emsp;Network connections, external programs and files</h3>
+   <div id="Network_and_files">
+<p>SatVsLum makes no network connections, launches no external programs and stores no files outside the PixInsight installation.</p>
+   </div>
+</div>
+
+<div class="pidoc_section" id="__Acknowledgment__">
+   <h3 class="pidoc_sectionTitle">6&emsp;Acknowledgment</h3>
+   <div id="Acknowledgment">
+<p>This product is based on software from the PixInsight project, developed by Pleiades Astrophoto and its contributors (https://pixinsight.com/).</p>
+<p>The copyright notice and license of the PixInsight Class Library are in the file <a href="PCL-LICENSE.txt">PCL-LICENSE.txt</a>, distributed with this documentation.</p>
+   </div>
+</div>
+
+<div id="copyright"><p>Copyright &copy; 2026 A. Witwicki</p></div>
+<div id="footer"></div>
+</body>
+</html>

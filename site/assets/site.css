@@ -1,0 +1,140 @@
+/* PixInsight modules: landing page and update repository.
+   Night sky chart: deep blue ground, starlight text, sulfur gold for the one
+   action, oxygen teal for links. No web fonts, nothing loaded from elsewhere. */
+:root {
+  --night: #101b2d;
+  --dusk: #18263d;
+  --rule: #2c3d5c;
+  --starlight: #ede6d6;
+  --dim: #9aa7bd;
+  --gold: #e8b44a;
+  --teal: #6fd0c8;
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --measure: 62ch;
+  --page: 70rem;
+  --gutter: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--starlight);
+  font: 1.0625rem/1.6 var(--text);
+}
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+img, video, canvas { display: block; max-width: 100%; }
+a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--starlight); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+.skip { position: absolute; left: -999rem; top: 0; background: var(--gold); color: var(--night); padding: 0.5rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+
+.menu { font-family: var(--mono); font-size: 0.9em; color: var(--starlight); background: var(--dusk); padding: 0.1em 0.4em; border-radius: 3px; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---- top ---------------------------------------------------------------- */
+.top {
+  max-width: var(--page); margin: 0 auto; padding: 1.25rem var(--gutter);
+  display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; align-items: baseline; justify-content: space-between;
+  position: relative; z-index: 2;
+}
+.wordmark { font-family: var(--display); font-size: 1.15rem; letter-spacing: 0.01em; }
+.wordmark span { color: var(--dim); }
+.top nav { display: flex; gap: 1.5rem; }
+.top nav a { color: var(--starlight); text-decoration: none; padding: 0.25rem 0; border-bottom: 1px solid transparent; }
+.top nav a:hover { border-bottom-color: var(--gold); }
+
+/* ---- hero --------------------------------------------------------------- */
+.hero { position: relative; margin-top: -4.5rem; padding-top: 4.5rem; border-bottom: 1px solid var(--rule); overflow: hidden; }
+.chart { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-body { position: relative; max-width: var(--page); margin: 0 auto; padding: clamp(3rem, 9vw, 7rem) var(--gutter) clamp(3rem, 8vw, 6rem); }
+h1 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(2.2rem, 5.6vw, 4.4rem); line-height: 1.06; letter-spacing: -0.015em;
+  max-width: 17ch; text-wrap: balance;
+}
+.lede { margin-top: 1.5rem; max-width: 46ch; font-size: 1.2rem; color: var(--dim); }
+
+.address { margin-top: clamp(2rem, 5vw, 3.25rem); max-width: 46rem; }
+.address label { display: block; color: var(--dim); font-size: 0.95rem; margin-bottom: 0.5rem; }
+.address-field { display: flex; flex-wrap: wrap; border: 1px solid var(--gold); border-radius: 6px; background: rgba(16, 27, 45, 0.86); overflow: hidden; }
+.address-field input {
+  flex: 1 1 18rem; min-width: 0; border: 0; background: none; color: var(--starlight);
+  font: 500 clamp(0.72rem, 3.2vw, 1.3rem)/1.3 var(--mono); padding: 1.05rem 1.15rem;
+}
+.address-field input:focus-visible { outline-offset: -4px; }
+.address-field button {
+  flex: 0 0 auto; border: 0; cursor: pointer; background: var(--gold); color: var(--night);
+  font: 600 1.05rem/1 var(--text); padding: 1.05rem 1.5rem; min-width: 9.5rem;
+}
+.address-field button:hover { background: #f3c868; }
+.address-field button:focus-visible { outline-color: var(--starlight); outline-offset: -4px; }
+.address-field button.done { background: var(--teal); }
+.address-note { margin-top: 0.75rem; color: var(--dim); font-size: 0.95rem; }
+.address-note.pending { color: var(--gold); }
+
+/* ---- sections ----------------------------------------------------------- */
+.install, .modules { max-width: var(--page); margin: 0 auto; padding: clamp(3rem, 8vw, 5.5rem) var(--gutter) 0; }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; }
+
+.steps { counter-reset: step; margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3rem); }
+.steps li { counter-increment: step; border-top: 1px solid var(--rule); padding-top: 1rem; }
+.steps li::before { content: counter(step); font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--gold); display: block; margin-bottom: 0.6rem; }
+.steps h3 { font: 600 1.1rem/1.3 var(--text); }
+.steps p { margin-top: 0.4rem; color: var(--dim); }
+.install-note { margin-top: 2.25rem; max-width: var(--measure); color: var(--dim); }
+
+/* ---- modules ------------------------------------------------------------ */
+.loading, .load-error { margin-top: 2rem; color: var(--dim); max-width: var(--measure); }
+.module { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); grid-template-columns: minmax(0, 1fr); }
+.module.has-media { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+.module-head { display: flex; gap: 1rem; align-items: center; }
+.module-head img { width: 3.5rem; height: 3.5rem; flex: none; }
+.module h3 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.05; }
+.tagline { color: var(--dim); font-size: 1.05rem; }
+.summary { margin-top: 1.25rem; max-width: var(--measure); font-size: 1.1rem; }
+.highlights { margin-top: 1.25rem; max-width: var(--measure); }
+.highlights li { position: relative; padding-left: 1.4rem; margin-top: 0.5rem; color: var(--dim); }
+/* a four-point star, as plotted on a chart */
+.highlights li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.6rem; height: 0.6rem; background: var(--gold); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.module:not(.has-media) .module-text { display: grid; gap: 0 clamp(2rem, 5vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.module:not(.has-media) .module-head, .module:not(.has-media) .facts { grid-column: 1 / -1; }
+.module:not(.has-media) .highlights { margin-top: 1.25rem; }
+
+.facts { margin-top: 1.75rem; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.55rem 1.5rem; font-size: 0.98rem; max-width: 46rem; }
+.facts dt { color: var(--dim); }
+.facts dd { min-width: 0; }
+.facts .pending { color: var(--gold); }
+.downloads li + li { margin-top: 0.2rem; }
+.sha { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--dim); overflow-wrap: anywhere; }
+.links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+details.notes { margin-top: 1.25rem; max-width: var(--measure); color: var(--dim); }
+details.notes summary { cursor: pointer; color: var(--teal); width: fit-content; }
+details.notes p { margin-top: 0.6rem; }
+
+.media { display: grid; gap: 1rem; }
+.media video, .media img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: #000; }
+.media img.shot { width: auto; max-height: 26rem; justify-self: start; }
+.media figcaption { color: var(--dim); font-size: 0.9rem; margin-top: 0.4rem; }
+
+/* ---- footer ------------------------------------------------------------- */
+.foot { max-width: var(--page); margin: clamp(4rem, 9vw, 7rem) auto 0; padding: 2rem var(--gutter) 3.5rem; border-top: 1px solid var(--rule); color: var(--dim); font-size: 0.92rem; }
+.foot p { max-width: 78ch; }
+.foot p + p { margin-top: 0.75rem; }
+
+@media (max-width: 52rem) {
+  .module.has-media { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .facts dd { margin-bottom: 0.7rem; }
+}
+@media (max-width: 30rem) {
+  .address-field button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

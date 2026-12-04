@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixInsight modules by awitwicki</title>
+<meta name="description" content="Process modules for PixInsight, installed and updated from one repository address: Repatch (content-aware fill) and SatVsLum (saturation versus luminance curve).">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#modules">Skip to the modules</a>
+
+<header class="top">
+  <p class="wordmark">PixInsight modules <span>by awitwicki</span></p>
+  <nav aria-label="Page">
+    <a href="#install">Install</a>
+    <a href="#modules">Modules</a>
+    <a href="https://github.com/awitwicki/PI-Modules">Source</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="chart" aria-hidden="true"></canvas>
+  <div class="hero-body">
+    <h1 id="hero-title">Process modules for PixInsight, installed from one address.</h1>
+    <p class="lede">Add this repository to PixInsight once. Every module below then installs and updates through PixInsight's own update system.</p>
+
+    <div class="address">
+      <label for="repo-url">Repository address</label>
+      <div class="address-field">
+        <input id="repo-url" type="text" readonly spellcheck="false" value="https://awitwicki.github.io/PI-Modules/">
+        <button type="button" id="copy-url" data-idle="Copy address" data-done="Copied">Copy address</button>
+      </div>
+      <p class="address-note" id="repo-status" role="status">Paste it into <span class="menu">Resources &gt; Updates &gt; Manage Repositories</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install" aria-labelledby="install-title">
+  <h2 id="install-title">Install</h2>
+  <ol class="steps">
+    <li>
+      <h3>Add the address</h3>
+      <p>In PixInsight open <span class="menu">Resources &gt; Updates &gt; Manage Repositories</span>, choose <span class="menu">Add</span>, paste the address above and confirm.</p>
+    </li>
+    <li>
+      <h3>Check for updates</h3>
+      <p>Open <span class="menu">Resources &gt; Updates &gt; Check for Updates</span>. PixInsight lists the modules; apply the update.</p>
+    </li>
+    <li>
+      <h3>Restart PixInsight</h3>
+      <p>The modules are installed when PixInsight restarts. Each one appears in the <span class="menu">Process</span> menu, with its documentation page.</p>
+    </li>
+  </ol>
+  <p class="install-note">Packages are code-signed, and PixInsight verifies the signature before it installs anything. To remove a module, use <span class="menu">Process &gt; Modules &gt; Manage Modules</span>. Later versions arrive through the same <span class="menu">Check for Updates</span> command.</p>
+</section>
+
+<section class="modules" id="modules" aria-labelledby="modules-title">
+  <h2 id="modules-title">Modules</h2>
+  <div id="module-list">
+    <p class="loading">Loading the module list.</p>
+  </div>
+  <noscript>
+    <p>The module list needs JavaScript. The modules and their documentation are also in the <a href="https://github.com/awitwicki/PI-Modules/tree/main/modules">source repository</a>.</p>
+  </noscript>
+</section>
+</main>
+
+<footer class="foot">
+  <p>These modules are based on software from the PixInsight project, developed by Pleiades Astrophoto and its contributors (<a href="https://pixinsight.com/">pixinsight.com</a>). The PixInsight Class Library license ships with every package.</p>
+  <p>PixInsight is a trademark of Pleiades Astrophoto S.L. This site is independent: it is not affiliated with or endorsed by Pleiades Astrophoto.</p>
+  <p>The modules make no network connections, launch no external programs and store no files outside the PixInsight installation, unless a module's documentation says otherwise. This page loads nothing from other sites and sets no cookies.</p>
+  <p><a href="https://github.com/awitwicki/PI-Modules">Source code and issue tracker on GitHub</a></p>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+# Builds and tests every module on every push and pull request, on macOS arm64
+# and Windows x64, each for the platforms listed in its module.cfg.
+#
+# The uploaded modules (<Module>-module-<platform>-<sha>) are UNSIGNED:
+# PixInsight signatures can only be made by PixInsight with the developer's
+# .xssk key, which must never be stored in the repository or in CI.
+# scripts/release.sh takes these artifacts, signs and publishes them.
+name: build
+
+on:
+  push:
+    branches: ['**']
+    paths-ignore: ['site/**', '**.md']
+  pull_request:
+    paths-ignore: ['site/**', '**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    name: List modules
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          def cfg(path, base=None):
+              out = dict(base or {})
+              for line in open(path, encoding="utf-8"):
+                  m = re.match(r'^([A-Z_]+)="([^"]*)"', line)
+                  if m: out[m.group(1)] = m.group(2)
+              return out
+          repo = cfg("repo.cfg")
+          dirs = sorted("modules/" + d for d in os.listdir("modules") if os.path.isfile("modules/%s/module.cfg" % d))
+          dirs.append("templates/module")
+          runners = {"macosx-arm64": "macos-26", "windows-x64": "windows-2022"}
+          include = []
+          for d in dirs:
+              c = cfg(d + "/module.cfg", repo)
+              if c.get("ONNX") == "yes":
+                  continue  # needs the ONNX Runtime library of an installed PixInsight
+              for p in c["PLATFORMS"].split():
+                  include.append({"module": c["MODULE_NAME"], "dir": d, "platform": p, "os": runners[p]})
+          print("matrix=" + json.dumps({"include": include}))
+          PY
+
+  build:
+    name: ${{ matrix.module }} (${{ matrix.platform }})
+    needs: list
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.list.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      # PCL sources and the static libraries built from them: slow to build,
+      # shared by every module.
+      - name: Restore PCL
+        uses: actions/cache@v6
+        with:
+          path: PCL
+          key: pcl-${{ matrix.platform }}-${{ matrix.os }}-${{ hashFiles('repo.cfg', 'scripts/*pcl*', 'scripts/pcl/**') }}
+
+      - name: Build and test (macOS)
+        if: runner.os == 'macOS'
+        run: bash ./build.sh "${{ matrix.dir }}"
+
+      - name: Build and test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./build.ps1 -Module "${{ matrix.dir }}"
+
+      # Checks that packaging still works; the unsigned package is not uploaded.
+      - name: Package (check only)
+        if: runner.os == 'macOS'
+        run: bash scripts/package.sh "${{ matrix.dir }}" --allow-unsigned
+
+      - name: Upload module
+        if: startsWith(matrix.dir, 'modules/')
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.module }}-module-${{ matrix.platform }}-${{ github.sha }}
+          path: |
+            ${{ matrix.dir }}/bin/macosx/arm64/*-pxm.dylib
+            ${{ matrix.dir }}/bin/windows/x64/*-pxm.dll
+          if-no-files-found: error
+          retention-days: 90

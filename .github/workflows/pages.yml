@@ -1,0 +1,42 @@
+# Deploys site/ to GitHub Pages: the landing page and the PixInsight update
+# repository (updates.xri and the packages), byte for byte as committed.
+#
+# One-time setup on GitHub: Settings -> Pages -> Source: GitHub Actions.
+#
+# Nothing is built or signed here. updates.xri is signed locally
+# (scripts/site.py publish); this workflow only refuses to deploy a site whose
+# catalogue, packages and updates.xri disagree.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/site.py', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the catalogue, the packages and updates.xri agree
+        run: python3 scripts/site.py check
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5

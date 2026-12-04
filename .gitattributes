@@ -1,0 +1,30 @@
+# Everything is stored with LF in the repository; only the working-copy form
+# differs per type. Without this, core.autocrlf=true on a Windows clone hands
+# CRLF to the shell scripts, where a `#!/bin/bash\r` shebang fails outright.
+*               text=auto
+*.sh            text eol=lf
+*.py            text eol=lf
+*.cfg           text eol=lf
+*.ps1           text eol=crlf
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+
+# Binaries: never translate, never diff as text.
+*.xssk          binary
+*.tar.gz        binary
+*.dll           binary
+*.dylib         binary
+*.lib           binary
+*.a             binary
+*.fits          binary
+*.png           binary
+*.jpg           binary
+*.gif           binary
+*.mp4           binary
+
+# site/ is served verbatim by GitHub Pages. PixInsight verifies the signature
+# over the exact bytes of updates.xri and the sha1 of each package, so nothing
+# there may be rewritten by a line-ending conversion.
+site/**         -text
+site/*.xri      -text
+site/*.tar.gz   binary

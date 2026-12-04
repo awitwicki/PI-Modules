@@ -1,0 +1,67 @@
+{
+  "repository": {
+    "url": "https://awitwicki.github.io/PI-Modules/",
+    "source": "https://github.com/awitwicki/PI-Modules",
+    "author": "A. Witwicki"
+  },
+  "modules": [
+    {
+      "id": "Repatch",
+      "name": "Repatch",
+      "tagline": "Content-aware fill",
+      "summary": "Paint over a satellite trail, a dust mote or a stray star and the hole is filled with sky that matches the texture, noise and gradient around it.",
+      "highlights": [
+        "Healing brush: each stroke is filled the moment you release the button",
+        "Mask-image mode for scripted and batch work",
+        "Deterministic: the same seed gives the same pixels, on any number of threads",
+        "Classic multi-scale PatchMatch. No neural network, no network connection"
+      ],
+      "menu": "Process > Painting > Repatch",
+      "platforms": [
+        {
+          "id": "macosx-arm64",
+          "label": "macOS, Apple Silicon"
+        },
+        {
+          "id": "windows-x64",
+          "label": "Windows, x64"
+        }
+      ],
+      "coreVersions": "1.9.6:1.9.6",
+      "sourceVersion": "0.1.1",
+      "source": "https://github.com/awitwicki/PI-Modules/tree/main/modules/Repatch",
+      "docs": "https://github.com/awitwicki/PI-Modules/blob/main/modules/Repatch/docs/user-guide.md",
+      "icon": "media/Repatch/icon.svg",
+      "screenshot": "media/Repatch/screenshot.png",
+      "video": "media/Repatch/video.mp4",
+      "release": null
+    },
+    {
+      "id": "SatVsLum",
+      "name": "SatVsLum",
+      "tagline": "Saturation versus luminance curve",
+      "summary": "Draw a curve that sets color saturation as a function of lightness: mute the color noise of the background, lift the mid-tones, protect bright star cores. One step instead of a luminance mask plus a saturation tool.",
+      "highlights": [
+        "Curve editor with a main curve and separate curves for reds, greens and blues",
+        "Real-time preview while you drag",
+        "Hold the mouse on the image to see where a pixel sits on the curve",
+        "Hue is never changed; pixels where the curve is 1 are not touched"
+      ],
+      "menu": "Process > IntensityTransformations > SatVsLum",
+      "platforms": [
+        {
+          "id": "macosx-arm64",
+          "label": "macOS, Apple Silicon"
+        }
+      ],
+      "coreVersions": "1.9.6:1.9.6",
+      "sourceVersion": "0.1.0",
+      "source": "https://github.com/awitwicki/PI-Modules/tree/main/modules/SatVsLum",
+      "docs": "https://github.com/awitwicki/PI-Modules/blob/main/modules/SatVsLum/README.md",
+      "icon": "media/SatVsLum/icon.svg",
+      "screenshot": "",
+      "video": "",
+      "release": null
+    }
+  ]
+}
