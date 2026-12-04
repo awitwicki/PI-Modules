@@ -56,9 +56,11 @@ selects another checkout. Each module builds into its own
 
 ## Continuous integration
 
-`.github/workflows/build.yml` builds every module in `modules/` and the
-template, each on the platforms in its `PLATFORMS`, and uploads the unsigned
-modules as `<Module>-module-<platform>-<sha>`. Modules with `ONNX="yes"` are
+`.github/workflows/build.yml` builds every module in `modules/`, each on the
+platforms in its `PLATFORMS`, and uploads the unsigned modules as
+`<Module>-module-<platform>-<sha>`. The template is not built in CI: after
+changing it or the shared build files, run `./build.sh templates/module`
+locally. Modules with `ONNX="yes"` are
 skipped: they need the ONNX Runtime library of an installed PixInsight.
 A module whose `PLATFORMS` lacks `windows-x64` has simply not been tried
 there: add it and let CI answer. The Windows scripts cannot be run on a Mac,

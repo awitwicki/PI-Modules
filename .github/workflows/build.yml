@@ -42,7 +42,6 @@ jobs:
               return out
           repo = cfg("repo.cfg")
           dirs = sorted("modules/" + d for d in os.listdir("modules") if os.path.isfile("modules/%s/module.cfg" % d))
-          dirs.append("templates/module")
           runners = {"macosx-arm64": "macos-26", "windows-x64": "windows-2022"}
           include = []
           for d in dirs:
@@ -88,7 +87,6 @@ jobs:
         run: bash scripts/package.sh "${{ matrix.dir }}" --allow-unsigned
 
       - name: Upload module
-        if: startsWith(matrix.dir, 'modules/')
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.module }}-module-${{ matrix.platform }}-${{ github.sha }}
