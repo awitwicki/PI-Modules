@@ -5,8 +5,7 @@
 # Repatch — content-aware fill for PixInsight
 
 Repatch replaces a marked region of an image with plausible content
-synthesized from its surroundings, in the manner of Photoshop's Content-Aware
-Fill. Mark the defect, run the process, and the hole is filled with background
+synthesized from its surroundings. Mark the defect, run the process, and the hole is filled with background
 that matches the texture, noise and gradient around it.
 
 Satellite trails, dust motes, stray stars, a bad column, the ghost of a

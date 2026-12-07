@@ -1,10 +1,13 @@
 # SatVsLum
 
 A PixInsight process module that changes color saturation as a
-function of luminance with a curve, like *Curves - Sat Vs Lum* in DaVinci
-Resolve. It does in one step what otherwise takes a luminance mask plus
+function of luminance with a curve. It does in one step what otherwise takes a luminance mask plus
 ColorSaturation or CurvesTransformation: mute the color noise of the
 background, boost the mid-tones, protect the bright star cores.
+
+<p align="center">
+  <img src="images/screenshot.jpg" width="800" alt="The SatVsLum curve editor next to its real-time preview of a nebula">
+</p>
 
 It is one of the modules of the [PI-Modules repository](../../README.md).
 
