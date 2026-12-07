@@ -85,7 +85,27 @@
       "icon": "media/SatVsLum/icon.svg",
       "screenshot": "media/SatVsLum/screenshot.jpg",
       "video": "",
-      "release": null
+      "release": {
+        "version": "0.1.0",
+        "date": "20261207",
+        "metaId": "20261207-satvslum-0.1.0",
+        "coreVersions": "1.9.6:1.9.6",
+        "notesHtml": "<p>SatVsLum 0.1.0</p>",
+        "packages": [
+          {
+            "platform": "macosx-arm64",
+            "file": "SatVsLum-0.1.0-macosx-arm64.tar.gz",
+            "sha1": "c3065ad9a58c181ff759c84c61bedeb0feb8f839",
+            "size": 217858
+          },
+          {
+            "platform": "windows-x64",
+            "file": "SatVsLum-0.1.0-windows-x64.tar.gz",
+            "sha1": "7c7e82fc24905f878d947e7a70227ec7ce951221",
+            "size": 289902
+          }
+        ]
+      }
     }
   ]
 }
