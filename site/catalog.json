@@ -79,30 +79,30 @@
         }
       ],
       "coreVersions": "1.9.6:1.9.6",
-      "sourceVersion": "0.1.0",
+      "sourceVersion": "0.1.1",
       "source": "https://github.com/awitwicki/PI-Modules/tree/main/modules/SatVsLum",
       "docs": "https://github.com/awitwicki/PI-Modules/blob/main/modules/SatVsLum/README.md",
       "icon": "media/SatVsLum/icon.svg",
       "screenshot": "media/SatVsLum/screenshot.jpg",
       "video": "",
       "release": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "date": "20261207",
-        "metaId": "20261207-satvslum-0.1.0",
+        "metaId": "20261207-satvslum-0.1.1",
         "coreVersions": "1.9.6:1.9.6",
-        "notesHtml": "<p>SatVsLum 0.1.0</p>",
+        "notesHtml": "<p>SatVsLum 0.1.1</p>",
         "packages": [
           {
             "platform": "macosx-arm64",
-            "file": "SatVsLum-0.1.0-macosx-arm64.tar.gz",
-            "sha1": "c3065ad9a58c181ff759c84c61bedeb0feb8f839",
-            "size": 217858
+            "file": "SatVsLum-0.1.1-macosx-arm64.tar.gz",
+            "sha1": "aa82a035096bda722aaff412d7ca2159f45414b1",
+            "size": 483554
           },
           {
             "platform": "windows-x64",
-            "file": "SatVsLum-0.1.0-windows-x64.tar.gz",
-            "sha1": "7c7e82fc24905f878d947e7a70227ec7ce951221",
-            "size": 289902
+            "file": "SatVsLum-0.1.1-windows-x64.tar.gz",
+            "sha1": "deff521e80fc34ba46ec90719b4deb89f47f6020",
+            "size": 556082
           }
         ]
       }
