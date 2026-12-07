@@ -34,7 +34,27 @@
       "icon": "media/Repatch/icon.svg",
       "screenshot": "media/Repatch/screenshot.png",
       "video": "media/Repatch/video.mp4",
-      "release": null
+      "release": {
+        "version": "0.1.1",
+        "date": "20261207",
+        "metaId": "20261207-repatch-0.1.1",
+        "coreVersions": "1.9.6:1.9.6",
+        "notesHtml": "<p>Repatch 0.1.1</p>",
+        "packages": [
+          {
+            "platform": "macosx-arm64",
+            "file": "Repatch-0.1.1-macosx-arm64.tar.gz",
+            "sha1": "41909e5b72121fb634edbbeb993b2fe6fd6be234",
+            "size": 332370
+          },
+          {
+            "platform": "windows-x64",
+            "file": "Repatch-0.1.1-windows-x64.tar.gz",
+            "sha1": "04ab1bce081b2f9976b3e8bdd5933e74eb46bdd9",
+            "size": 383414
+          }
+        ]
+      }
     },
     {
       "id": "SatVsLum",

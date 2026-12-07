@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xri version="1.0">
+   <description>
+      <p>PixInsight modules by A. Witwicki: Repatch. Update repository of https://github.com/awitwicki/PI-Modules</p>
+   </description>
+   <metadata id="20261207-repatch-0.1.1" releaseDate="20261207">
+      <title>Repatch Module Version 0.1.1</title>
+      <description>
+         <p>Repatch 0.1.1</p>
+      </description>
+   </metadata>
+   <platform os="macosx" arch="arm64" version="1.9.6:1.9.6">
+      <package fileName="Repatch-0.1.1-macosx-arm64.tar.gz" serverURL="https://awitwicki.github.io/PI-Modules/" sha1="41909e5b72121fb634edbbeb993b2fe6fd6be234" type="module" metadata="20261207-repatch-0.1.1">
+         <remove>
+            bin/Repatch-pxm.dylib, bin/Repatch-pxm.xsgn
+         </remove>
+      </package>
+   </platform>
+   <platform os="windows" arch="x64" version="1.9.6:1.9.6">
+      <package fileName="Repatch-0.1.1-windows-x64.tar.gz" serverURL="https://awitwicki.github.io/PI-Modules/" sha1="04ab1bce081b2f9976b3e8bdd5933e74eb46bdd9" type="module" metadata="20261207-repatch-0.1.1">
+         <remove>
+            bin/Repatch-pxm.dll, bin/Repatch-pxm.xsgn
+         </remove>
+      </package>
+   </platform>
+</xri>
+<Signature developerId="awitwicki" timestamp="2026-12-07T17:38:59.664Z" encoding="Base64">T4Cy8qUt3W67bjUGyhFudxwAS2ksNyLgvJTVBQG06rwngYQq6Jg1P47+6Qq5Gg9ApDQGrAiEu5pprNrLzL4mBw==</Signature>

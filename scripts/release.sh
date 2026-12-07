@@ -63,12 +63,18 @@ if [ "$LOCAL" = 0 ]; then
         artifact="$MODULE_NAME-module-$p-$SHA"
         mkdir -p "$BIN_DIR"
         rm -f "$MODULE_FILE" "$BIN_DIR/$MODULE_NAME-pxm.xsgn"
+        # The artifact holds the file under its platform folders
+        # (macosx/arm64/..., windows/x64/...): upload-artifact keeps the path
+        # below the common parent of its patterns. Accept any depth.
         if [ -f "$MODULES_DIR/$artifact.zip" ]; then
             info "unzipping $artifact.zip"
-            unzip -o -q -j "$MODULES_DIR/$artifact.zip" "$file" -d "$BIN_DIR" || fail "$artifact.zip does not contain $file"
-        elif [ -f "$MODULES_DIR/$artifact/$file" ]; then
-            info "taking $artifact/$file"
-            cp "$MODULES_DIR/$artifact/$file" "$BIN_DIR/"
+            unzip -o -q -j "$MODULES_DIR/$artifact.zip" "$file" "*/$file" -d "$BIN_DIR" 2>/dev/null || true
+            [ -f "$MODULE_FILE" ] || fail "$artifact.zip does not contain $file"
+        elif [ -d "$MODULES_DIR/$artifact" ]; then
+            found="$(find "$MODULES_DIR/$artifact" -type f -name "$file" | head -n 1)"
+            [ -n "$found" ] || fail "$artifact/ does not contain $file"
+            info "taking ${found#"$MODULES_DIR"/}"
+            cp "$found" "$BIN_DIR/"
         else
             fail "$artifact(.zip) not found in $MODULES_DIR; download it from the build run of commit $SHA (Actions -> run -> Artifacts)"
         fi
@@ -77,6 +83,11 @@ if [ "$LOCAL" = 0 ]; then
         xattr -c "$MODULE_FILE"
     done
 fi
+
+# The package ships the LICENSE of the pinned PCL. A machine that only signs
+# CI builds has no checkout yet: fetch the sources (nothing is compiled).
+find_pcl >/dev/null || bash scripts/fetch_pcl.sh
+find_pcl >/dev/null || fail "PCL not found after fetching; set PCLDIR to a checkout of $PCL_SHA"
 
 read -r -s -p "Password for $(basename "$XSSK"): " PI_XSSK_PASSWORD; echo
 [ -n "$PI_XSSK_PASSWORD" ] || fail "empty password"
