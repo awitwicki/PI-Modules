@@ -57,7 +57,13 @@ directory and touches `site/` only when everything succeeded; `site.py check`
    `modules/<Module>/src/module/<Module>Module.cpp`; update the documentation
    page and `CORE_VERSIONS` if needed. Commit, push, wait for CI.
 2. Download the artifacts `<Module>-module-<platform>-<sha>` of that commit
-   from the run's page on GitHub into `~/Downloads`.
+   from the run's page on GitHub into `~/Downloads`. Inside, the binary sits
+   under its platform folders (`macosx/arm64/`, `windows/x64/`). If HEAD has
+   no build because later commits changed only texts or media, `release.sh`
+   takes a downloaded build of an earlier commit whose build inputs (module
+   `src/`, `rsc/`, `CMakeLists.txt`, shared build files, the non-text keys of
+   `module.cfg`) are identical, and says so. `build.yml` ignores pushes that
+   touch only `site/**` and `**.md`, so such commits have no run at all.
 3. The user runs (one password prompt; PixInsight closed):
 
    ```bash
@@ -65,7 +71,8 @@ directory and touches `site/` only when everything succeeded; `site.py check`
    ```
 
    It signs each binary, packages them, publishes into `site/` and signs
-   `updates.xri`. `--local` uses the binaries already in `bin/` instead of CI
+   `updates.xri`. On a machine without a PCL checkout it first fetches the
+   pinned PCL sources (the package ships their `LICENSE`; nothing is built). `--local` uses the binaries already in `bin/` instead of CI
    artifacts (a module built for this Mac only).
 4. Review `git status site/`, commit, push, tag `<Module>-v<version>`. Pages
    deploys; in PixInsight, *Check for Updates* must offer the new version.
@@ -96,15 +103,60 @@ One-time GitHub setup: **Settings > Pages > Source: GitHub Actions**.
 
 *Browse Documentation* opens `doc/tools/<ProcessId>/<ProcessId>.html` under the
 installation. The pages here are hand-written in the PixInsight Documentation
-Compiler's output style (copy constructs from
-`<PixInsight>/doc/tools/Crop/Crop.html`, or from
-`modules/Repatch/doc/tools/Repatch/Repatch.html` for a long page with
-subsections and references). `xmllint --html --noout <page>` must print
-nothing. The page reaches users only through the signed package: no install
-scripts, no `sudo` (CPD 4.1, 4.3). It must describe network connections,
-external programs and storage locations (CPD 6.1) and carry the PCL
-acknowledgment (CPD 7.3); `package.sh` adds the PCL license of the checkout
-as `PCL-LICENSE.txt`, so keep that checkout the one the module was built from.
+Compiler's output style; `modules/Repatch` and `modules/SatVsLum` are the
+models (copy further constructs from `<PixInsight>/doc/tools/Crop/Crop.html`;
+code blocks are `<pre class="code">`). `xmllint --html --noout <page>` must
+print nothing.
+
+Every page has, in this order:
+
+1. Head, brief, categories, keywords, a contents list with `[hide]` toggles.
+2. **Description**, with the icon (`images/<Name>.svg`, a copy of
+   `rsc/icons/<Name>.svg`) and the sentence on network connections, external
+   programs and storage locations (CPD 6.1).
+3. **Usage**, with subsections: workflow, then every control of the dialog.
+4. **Tips for astronomical images**, **Troubleshooting** (each error message
+   of the process, verbatim, and what to do), the algorithm, and **Scripting**
+   if the parameters are not obvious.
+5. **PixInsight Class Library acknowledgment and license**: the
+   acknowledgment sentence required by the PCL license (CPD 7.3), the PCL
+   copyright line, and the full license text in a `<pre>`. Copy the text from
+   `PCL/LICENSE` of the pinned commit and update every page when `PCL_SHA`
+   changes. `package.sh` also adds that file as `PCL-LICENSE.txt`.
+6. Copyright block repeating the acknowledgment, and the footer.
+
+Rules for the texts (page, README, `module.cfg`, site):
+
+- Take every fact from the source: control labels, tooltips, limits, error
+  strings. Do not describe a control from memory.
+- Do not name or compare with other programs or their features ("like X in
+  Y"). Describe what the tool does in its own terms. PixInsight's own
+  processes may be named as alternatives; never as the product's name (CPD
+  7.4).
+- No advertising (CPD 6.4), no endorsement wording (CPD 7.1, 7.2).
+- Images of the page go in `doc/tools/<Name>/images/` and are shipped in the
+  package, so keep them small. The page loads nothing from the network.
+
+The page reaches users only through the signed package: no install scripts,
+no `sudo` (CPD 4.1, 4.3). A changed page therefore needs a new version and a
+release to reach users; a package already in `site/` is never rebuilt.
+
+## README and media of a module
+
+`modules/<Name>/README.md` is what GitHub shows: what the tool does, a
+screenshot, how to use it, scripting, building, and a **License** section
+with the PCL acknowledgment, the PCL copyright line and a pointer to the
+license section of the documentation page (see either module). Longer guides
+go in `modules/<Name>/docs/` (Repatch has a user guide, an algorithm note and
+a developer guide).
+
+Screenshots and videos live in `modules/<Name>/images/`. The site shows one
+screenshot and one video per module, named in `module.cfg`
+(`MEDIA_SCREENSHOT`, `MEDIA_VIDEO`); run `scripts/site.py build` after
+changing them. Further images are for the README and the documentation page.
+When the user drops a screenshot in the repository root, look at it, move it
+there under a plain name (`screenshot.jpg`, `dialog.png`) and check that it
+shows nothing private.
 
 ## The landing page
 

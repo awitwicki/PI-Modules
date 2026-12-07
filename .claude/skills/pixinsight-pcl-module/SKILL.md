@@ -36,7 +36,7 @@ telemetry, UI text or naming, and before every release:**
 | --- | --- |
 | Build, PCL version, compiler flags, CI, build errors | [references/build.md](references/build.md) |
 | Parameters, instance, threads, GUI, preview, dynamic and global processes | [references/pcl-patterns.md](references/pcl-patterns.md) |
-| Signing, install errors, packages, releasing, the site and `updates.xri`, docs page | [references/release.md](references/release.md) |
+| Signing, install errors, packages, releasing, the site and `updates.xri`, documentation page, README, screenshots | [references/release.md](references/release.md) |
 | Neural network inference (ONNX Runtime), model files, reference tests | [references/onnx.md](references/onnx.md) |
 | Rules for signed code | [references/cpd-rules.md](references/cpd-rules.md) |
 
@@ -58,6 +58,7 @@ a curve editor with a real-time preview and a readout.
 | `modules/<Name>/src/module/` | PCL adapter: `<Name>Module`, `Process`, `Parameters`, `Instance`, `Interface` |
 | `modules/<Name>/rsc/icons/<Name>.svg` | process icon, embedded at configure time (`#include <ModuleConfig.h>`, `kModuleIconSVG`) |
 | `modules/<Name>/doc/tools/<Name>/` | documentation page opened by *Browse Documentation* |
+| `modules/<Name>/images/` | screenshots and videos for the README and the site (`MEDIA_*` in `module.cfg`) |
 | `templates/module/` | `TemplateGain`, the module `scripts/new_module.sh` copies |
 | `cmake/PixInsightModule.cmake` | the build of every module: `pi_setup`, `pi_add_core`, `pi_add_module`, `pi_use_onnx` |
 | `shared/nn/` | `OrtSession` (ONNX Runtime C API wrapper) and `ImageOps` (resize, pad, median/MAD, blur) |
@@ -100,6 +101,7 @@ a curve editor with a real-time preview and a readout.
 | Compiler flags that differ from PCL's | ABI mismatch, load failures or crashes: use `pi_add_module`, do not hand-roll the target |
 | PCL newer than the installed core | "Unsupported API version" at install |
 | Editing `site/updates.xri` or a package by hand | the signature or sha1 no longer matches and PixInsight rejects the repository |
+| Changing a documentation page without a new release | users keep the old page: it ships only inside the package |
 | Publishing one platform of a module | `site.py publish` refuses: every platform in `PLATFORMS` goes out together |
 
 ## Keep the repository clean

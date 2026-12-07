@@ -6,12 +6,14 @@
    <meta name="keywords" content="saturation, luminance, lightness, curve, color noise, color saturation" />
    <meta name="author" content="A. Witwicki" />
    <meta name="description" content="Changes color saturation as a function of lightness with a curve." />
+   <meta name="robots" content="INDEX,FOLLOW" />
    <meta name="generator" content="Hand-written in the PixInsight Documentation Compiler output format (PIToolDoc)" />
    <meta name="pidoc-document-class" content="PIToolDoc" />
    <script type="text/javascript" src="../../pidoc/scripts/pidoc-utility.js"></script>
    <link type="text/css" href="../../pidoc/css/pidoc-common.css" rel="stylesheet" />
    <link type="text/css" href="../../pidoc/css/pidoc-highlight.css" rel="stylesheet" />
    <link type="text/css" href="../../pidoc/css/pidoc-tool.css" rel="stylesheet" />
+   <link rel="icon" href="../../pidoc/icons/pidoc-icon.svg" />
 </head>
 <body>
 <script type="text/javascript">
@@ -19,44 +21,213 @@
 </script>
 
 <h1>SatVsLum</h1>
+
 <hr class="separator"/>
 
-<div id="brief"><p>Changes color saturation as a function of lightness with a curve.</p></div>
-<div id="categories"><p><strong>Categories:</strong> IntensityTransformations</p></div>
-<div id="keywords"><p><strong>Keywords:</strong> saturation, luminance, lightness, curve, color noise, color saturation</p></div>
+<div id="brief">
+<p>Changes color saturation as a function of lightness with a curve. <a href="#__contents__">[more]</a></p></div>
+
+<div id="categories">
+<p><strong>Categories:</strong> IntensityTransformations</p>
+</div>
+
+<div id="keywords">
+<p><strong>Keywords:</strong> saturation, luminance, lightness, curve, color noise, color saturation</p>
+</div>
+
+<h3 class="pidoc_sectionTitle" id="__toc__">Contents</h3>
+<p class="pidoc_sectionToggleButton" onclick="pidoc_toggleSection( 'toc', this );">[hide]</p>
+<div id="toc">
+<ul>
+<li class="pidoc_tocItem"><a href="#__Description__">1&emsp;Description</a></li>
+<li class="pidoc_tocItem"><a href="#__Usage__">2&emsp;Usage</a>
+<ul>
+<li class="pidoc_tocSubitem"><a href="#__Usage_:_Workflow__">2.1&emsp;Workflow</a></li>
+<li class="pidoc_tocSubitem"><a href="#__Usage_:_The_curve_editor__">2.2&emsp;The curve editor</a></li>
+<li class="pidoc_tocSubitem"><a href="#__Usage_:_Controls__">2.3&emsp;Controls</a></li>
+</ul>
+</li>
+<li class="pidoc_tocItem"><a href="#__Tips_for_astronomical_images__">3&emsp;Tips for astronomical images</a></li>
+<li class="pidoc_tocItem"><a href="#__Troubleshooting__">4&emsp;Troubleshooting</a></li>
+<li class="pidoc_tocItem"><a href="#__Algorithm__">5&emsp;What is computed</a></li>
+<li class="pidoc_tocItem"><a href="#__Scripting__">6&emsp;Scripting</a></li>
+<li class="pidoc_tocItem"><a href="#__PCL_license__">7&emsp;PixInsight Class Library acknowledgment and license</a></li>
+</ul>
+</div>
+
+<div id="__contents__">
 
 <div class="pidoc_section" id="__Description__">
    <h3 class="pidoc_sectionTitle">1&emsp;Description</h3>
+   <p class="pidoc_sectionToggleButton" onclick="pidoc_toggleSection( 'Description', this );">[hide]</p>
    <div id="Description">
-<p>SatVsLum multiplies the saturation of every pixel by a factor that depends on the lightness of that pixel. The factor is drawn as a curve. It does in one step what otherwise takes a luminance mask plus a saturation tool: mute the color noise of the background, lift the color of the mid-tones, protect the bright cores of stars.</p>
-<p>The curve is meant for stretched (non-linear) color images. In a linear image nearly everything sits at the far left of the lightness axis.</p>
+<img style="float:left;margin-right:1.25em;margin-bottom:0.5em;width:96px;" src="images/SatVsLum.svg" alt=""/>
+<p>SatVsLum multiplies the color saturation of every pixel by a factor that depends on the lightness of that pixel. The factor is drawn as a curve: lightness on the horizontal axis, saturation factor on the vertical axis.</p>
+<p>It does in one step what otherwise takes a luminance mask plus a saturation tool: mute the color noise of the background, lift the color of the mid-tones, protect the bright cores of stars. A main curve applies to all colors; three more curves act on reds, greens and blues separately.</p>
+<p>Hue is never changed, and pixels where the curve is 1 are not touched at all. The process works on color images only; grayscale and complex images are refused.</p>
+<p>The curve is meant for stretched (non-linear) images. In a linear image nearly everything sits at the far left of the lightness axis.</p>
+<p>SatVsLum makes no network connections, launches no external programs, and stores no files outside the PixInsight installation. Its only persistent data are the process parameters, which PixInsight keeps in process icons, projects and the history like those of any other process.</p>
+<p><br class="pidoc_clearfix"/></p>
+<div style="text-align:center;"><img style="max-width:100%;" src="images/screenshot.jpg" alt="The SatVsLum window next to its real-time preview"/>
+<p><em>The curve editor and its real-time preview: saturation lowered in the dark background, raised in the mid-tones.</em></p></div>
    </div>
 </div>
 
 <div class="pidoc_section" id="__Usage__">
    <h3 class="pidoc_sectionTitle">2&emsp;Usage</h3>
+   <p class="pidoc_sectionToggleButton" onclick="pidoc_toggleSection( 'Usage', this );">[hide]</p>
    <div id="Usage">
+
+<div class="pidoc_subsection" id="__Usage_:_Workflow__">
+   <h4 class="pidoc_subsectionTitle">2.1&emsp;Workflow</h4>
+<ol class="pidoc_list">
+<li class="pidoc_spaced_list_item"><strong>Open the tool</strong> from <em>Process &gt; IntensityTransformations &gt; SatVsLum</em>, with a stretched color image active.</li>
+<li class="pidoc_spaced_list_item"><strong>Turn on the Real-Time Preview</strong> (the round button in the bottom bar) to see the result while you work.</li>
+<li class="pidoc_spaced_list_item"><strong>Find where things sit on the curve.</strong> Press and hold the mouse button on the image: a line in the editor marks the lightness of the pixel under the cursor. Do this on the background, on the object and on a star.</li>
+<li class="pidoc_spaced_list_item"><strong>Shape the curve.</strong> Click on the curve to add a point and drag it: below the bright horizontal line the saturation is reduced, above it the saturation is increased.</li>
+<li class="pidoc_spaced_list_item"><strong>Apply.</strong> Press the <em>Apply</em> button (the square) with the target view active, or drag the triangle onto an image. Masks work as with any other process.</li>
+</ol>
+</div>
+
+<div class="pidoc_subsection" id="__Usage_:_The_curve_editor__">
+   <h4 class="pidoc_subsectionTitle">2.2&emsp;The curve editor</h4>
+<div style="text-align:center;"><img style="max-width:100%;" src="images/dialog.png" alt="The SatVsLum window with a flat curve"/>
+<p><em>The window with the default curve: a flat line at 1, which changes nothing.</em></p></div>
 <p>The horizontal axis is the lightness of a pixel (CIE L* in the RGB working space of the image), black on the left and white on the right. The vertical axis is the factor the saturation is multiplied by: the bright horizontal line is 1 (no change) and the bottom is 0 (gray).</p>
 <dl class="pidoc_list">
-<dt><p>Curve editor</p></dt>
-<dd><p>Click on the curve to add a control point and drag it. Hold Shift to move a point vertically only. Right-click a point to delete it. The two end points stay at lightness 0 and 1 and move vertically only.</p></dd>
-<dt><p>RGB, R, G, B</p></dt>
-<dd><p>Select the curve being edited: the main curve, which applies to all colors, or the curve for reds, greens or blues. The other curves are drawn thinner in their own color, and only if they have been changed.</p></dd>
-<dt><p>Lum, Sat</p></dt>
-<dd><p>Lightness and saturation factor of the selected point. Both accept typed values; the factor can be up to 8.</p></dd>
-<dt><p>Range</p></dt>
-<dd><p>The top of the vertical axis: 2, 4 or 8.</p></dd>
-<dt><p>Real-Time Preview</p></dt>
-<dd><p>Shows the result while a point is dragged.</p></dd>
-<dt><p>Readout</p></dt>
-<dd><p>Press and hold the mouse button on an image: a line in the editor marks the lightness of the pixel under the cursor, so you can see where on the curve it sits.</p></dd>
+<dt>
+<p>Click</p>
+</dt>
+<dd>
+<p>Adds a control point on the curve and selects it.</p>
+</dd>
+<dt>
+<p>Drag</p>
+</dt>
+<dd>
+<p>Moves a control point. Hold <kbd>Shift</kbd> to move it vertically only.</p>
+</dd>
+<dt>
+<p>Right-click</p>
+</dt>
+<dd>
+<p>Deletes a control point.</p>
+</dd>
+<dt>
+<p>End points</p>
+</dt>
+<dd>
+<p>The two end points stay at lightness 0 and 1 and move vertically only. Right-clicking an end point resets it to 1 instead of deleting it.</p>
+</dd>
 </dl>
-<p>Apply the process to the active view, or drag the instance onto an image. Masks work as with any other process.</p>
+</div>
+
+<div class="pidoc_subsection" id="__Usage_:_Controls__">
+   <h4 class="pidoc_subsectionTitle">2.3&emsp;Controls</h4>
+<dl class="pidoc_list">
+<dt>
+<p>RGB, R, G, B</p>
+</dt>
+<dd>
+<p>Select the curve being edited: the main curve, which applies to all colors, or the curve for reds, greens or blues. The other curves are drawn thinner in their own color, and only if they have been changed.</p>
+</dd>
+<dt>
+<p>Lum</p>
+</dt>
+<dd>
+<p>Lightness (CIE L*, 0 to 1) of the selected point. Accepts typed values. It is disabled for the end points.</p>
+</dd>
+<dt>
+<p>Sat</p>
+</dt>
+<dd>
+<p>Saturation factor of the selected point: 1 leaves the saturation unchanged, 0 removes all color. Accepts typed values up to 8.</p>
+</dd>
+<dt>
+<p>Range</p>
+</dt>
+<dd>
+<p>The top of the vertical axis: 2, 4 or 8. It changes the view only, not the curve.</p>
+</dd>
+<dt>
+<p>Clear (the red cross)</p>
+</dt>
+<dd>
+<p>Deletes all control points of the curve being edited, which makes it flat at 1.</p>
+</dd>
+<dt>
+<p>Real-Time Preview</p>
+</dt>
+<dd>
+<p>Shows the result while a point is dragged.</p>
+</dd>
+<dt>
+<p>Readout</p>
+</dt>
+<dd>
+<p>Press and hold the mouse button on an image: a line in the editor marks the lightness of the pixel under the cursor, so you can see where on the curve it sits.</p>
+</dd>
+</dl>
+</div>
+   </div>
+</div>
+
+<div class="pidoc_section" id="__Tips_for_astronomical_images__">
+   <h3 class="pidoc_sectionTitle">3&emsp;Tips for astronomical images</h3>
+   <p class="pidoc_sectionToggleButton" onclick="pidoc_toggleSection( 'Tips_for_astronomical_images', this );">[hide]</p>
+   <div id="Tips_for_astronomical_images">
+<ul class="pidoc_list">
+<li class="pidoc_spaced_list_item"><strong>Color noise in the background.</strong> Use the readout to find the lightness of the background, then pull the left part of the curve down. Chrominance noise in the darkest areas fades without touching the object.</li>
+<li class="pidoc_spaced_list_item"><strong>More color in the object.</strong> Raise the curve over the lightness range of the nebula or galaxy. Small factors (1.2 to 1.6) are usually enough; large factors amplify noise together with color.</li>
+<li class="pidoc_spaced_list_item"><strong>Star cores.</strong> Bring the right end of the curve back to 1 or below, so that bright star cores do not get colored rings.</li>
+<li class="pidoc_spaced_list_item"><strong>One color too strong.</strong> Use the R, G or B curve to act on reds, greens or blues only, for instance to calm an oversaturated red background while the blue of a reflection nebula is kept.</li>
+<li class="pidoc_spaced_list_item"><strong>Stretch first.</strong> Apply SatVsLum after the image has been stretched. On linear data the whole image occupies a narrow band at the left of the curve.</li>
+</ul>
+   </div>
+</div>
+
+<div class="pidoc_section" id="__Troubleshooting__">
+   <h3 class="pidoc_sectionTitle">4&emsp;Troubleshooting</h3>
+   <p class="pidoc_sectionToggleButton" onclick="pidoc_toggleSection( 'Troubleshooting', this );">[hide]</p>
+   <div id="Troubleshooting">
+<dl class="pidoc_list">
+<dt>
+<p><span class="pidoc_code">SatVsLum cannot be executed on grayscale images</span></p>
+</dt>
+<dd>
+<p>The process changes color saturation, so it needs an RGB color image.</p>
+</dd>
+<dt>
+<p><span class="pidoc_code">SatVsLum cannot be executed on complex images</span></p>
+</dt>
+<dd>
+<p>Complex-valued images (for example, Fourier transforms) are not supported.</p>
+</dd>
+<dt>
+<p><span class="pidoc_code">&lt;* identity *&gt;</span> in the console</p>
+</dt>
+<dd>
+<p>All curves are flat at 1, so there is nothing to do and the image is left as it is.</p>
+</dd>
+<dt>
+<p>Nothing seems to change</p>
+</dt>
+<dd>
+<p>The image may be linear: then almost every pixel sits at the far left of the curve. Stretch the image first, or check with the readout where its pixels are.</p>
+</dd>
+<dt>
+<p>The curve goes out of the top of the editor</p>
+</dt>
+<dd>
+<p>Increase <em>Range</em>.</p>
+</dd>
+</dl>
    </div>
 </div>
 
 <div class="pidoc_section" id="__Algorithm__">
-   <h3 class="pidoc_sectionTitle">3&emsp;What is computed</h3>
+   <h3 class="pidoc_sectionTitle">5&emsp;What is computed</h3>
+   <p class="pidoc_sectionToggleButton" onclick="pidoc_toggleSection( 'Algorithm', this );">[hide]</p>
    <div id="Algorithm">
 <p>Each pixel is converted from RGB to hue, saturation and value plus CIE L*. The saturation S becomes clamp(S &times; curve(L*), 0, 1), and the pixel is converted back with the same hue, value and lightness. Pixels where the curve is 1 are not touched at all. Hue is never changed.</p>
 <p>With the R, G and B curves the factor is main(L*) &times; (wR &times; red(L*) + wG &times; green(L*) + wB &times; blue(L*)). The weights depend on the hue of the pixel: 1 at the primary color, falling linearly to 0 at the two other primaries, and always adding up to 1. A pure red pixel follows the red curve only; a yellow one follows the red and green curves half and half.</p>
@@ -65,28 +236,107 @@
 </div>
 
 <div class="pidoc_section" id="__Scripting__">
-   <h3 class="pidoc_sectionTitle">4&emsp;Scripting</h3>
+   <h3 class="pidoc_sectionTitle">6&emsp;Scripting</h3>
+   <p class="pidoc_sectionToggleButton" onclick="pidoc_toggleSection( 'Scripting', this );">[hide]</p>
    <div id="Scripting">
-<p>The table parameters <em>curve</em>, <em>curveR</em>, <em>curveG</em> and <em>curveB</em> hold rows of [lightness, factor]. Rows may come in any order. A curve without points at lightness 0 and 1 is extended with the value of its nearest point.</p>
+<p>The table parameters <em>curve</em>, <em>curveR</em>, <em>curveG</em> and <em>curveB</em> hold rows of [lightness, factor]. Lightness is in the range 0 to 1 and the factor in the range 0 to 8. Rows may come in any order. A curve without points at lightness 0 and 1 is extended with the value of its nearest point.</p>
+<pre class="code">var P = new SatVsLum;
+P.curve = [ // x = lightness, y = saturation factor
+   [0.00, 0.2],
+   [0.25, 1.0],
+   [0.55, 1.6],
+   [1.00, 1.0]
+];
+P.curveR = [[0, 1], [0.5, 1.4], [1, 1]];   // also curveG, curveB; optional
+P.executeOn( ImageWindow.activeWindow.currentView );</pre>
    </div>
 </div>
 
-<div class="pidoc_section" id="__Network_and_files__">
-   <h3 class="pidoc_sectionTitle">5&emsp;Network connections, external programs and files</h3>
-   <div id="Network_and_files">
-<p>SatVsLum makes no network connections, launches no external programs and stores no files outside the PixInsight installation.</p>
+<div class="pidoc_section" id="__PCL_license__">
+   <h3 class="pidoc_sectionTitle">7&emsp;PixInsight Class Library acknowledgment and license</h3>
+   <p class="pidoc_sectionToggleButton" onclick="pidoc_toggleSection( 'PCL_license', this );">[hide]</p>
+   <div id="PCL_license">
+<p>SatVsLum is a PixInsight module built with the PixInsight Class Library (PCL).</p>
+<p>This product is based on software from the PixInsight project, developed by Pleiades Astrophoto and its contributors (<a href="https://pixinsight.com/">https://pixinsight.com/</a>).</p>
+<p>PCL is Copyright &copy; 2003-2026 Pleiades Astrophoto S.L. All Rights Reserved. It is used under the following license, which is also distributed with this documentation as <a href="PCL-LICENSE.txt">PCL-LICENSE.txt</a>:</p>
+<pre style="white-space:pre-wrap;">*******************************************************************************
+PixInsight Class Library License
+Version 2.0.1, 29 December 2025
+*******************************************************************************
+
+Copyright (c) 2025, Pleiades Astrophoto S.L. All Rights Reserved.
+
+Redistribution and use in both source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+   1. Redistributions of source code must retain the above copyright notice,
+      this list of conditions, and the following restriction and disclaimer.
+
+   2. Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions, and the following restriction and disclaimer in
+      the documentation and/or other materials provided with the distribution.
+
+   3. Neither the names "PixInsight" and "Pleiades Astrophoto" nor the names of
+      their contributors may be used to endorse or promote products derived
+      from this software without specific prior written permission. For written
+      permission, please contact info@pixinsight.com.
+
+   4. All products derived from this software, in any form whatsoever, must
+      reproduce the following acknowledgment in the end-user documentation
+      and/or other materials provided with the product:
+
+      "This product is based on software from the PixInsight project, developed
+      by Pleiades Astrophoto and its contributors (https://pixinsight.com/)."
+
+      Alternatively, if that is where third-party acknowledgments normally
+      appear, this acknowledgment must be reproduced in the product itself.
+
+The use of this source code in whole or in part, in both source and binary
+forms, is strictly forbidden for:
+
+   a. Training machine learning systems, including, but not limited to,
+      language models, generative models, artificial intelligence systems, or
+      automated code generation systems.
+
+   b. Inclusion in training datasets or corpora for machine learning systems,
+      including, but not limited to, language models and generative models.
+
+   c. Providing API services that incorporate or derive from this software for
+      automated code generation.
+
+   This restriction applies to all commercial or non-profit entities and
+   expressly includes use via APIs, wrappers, or third-party tools. Exceptions
+   require explicit written permission from Pleiades Astrophoto S.L. For
+   written permission, please contact info@pixinsight.com.
+
+THIS SOFTWARE IS PROVIDED BY PLEIADES ASTROPHOTO AND ITS CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL PLEIADES ASTROPHOTO OR ITS CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, BUSINESS INTERRUPTION; PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; AND LOSS OF USE, DATA OR PROFITS) HOWEVER CAUSED
+AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+</pre>
    </div>
 </div>
 
-<div class="pidoc_section" id="__Acknowledgment__">
-   <h3 class="pidoc_sectionTitle">6&emsp;Acknowledgment</h3>
-   <div id="Acknowledgment">
-<p>This product is based on software from the PixInsight project, developed by Pleiades Astrophoto and its contributors (https://pixinsight.com/).</p>
-<p>The copyright notice and license of the PixInsight Class Library are in the file <a href="PCL-LICENSE.txt">PCL-LICENSE.txt</a>, distributed with this documentation.</p>
-   </div>
+<hr class="separator"/>
+
+<div id="copyright">
+   <p>Copyright &copy; 2026 A. Witwicki. All Rights Reserved.</p>
+   <p>This product is based on software from the PixInsight project, developed by Pleiades Astrophoto and its contributors (<a href="https://pixinsight.com/">https://pixinsight.com/</a>). PCL is Copyright &copy; 2003-2026 Pleiades Astrophoto S.L.; see <a href="#__PCL_license__">the PCL license</a>.</p>
 </div>
 
-<div id="copyright"><p>Copyright &copy; 2026 A. Witwicki</p></div>
-<div id="footer"></div>
+<div id="footer">
+   <p>SatVsLum tool documentation. This page is maintained by hand in the PI-Modules repository (modules/SatVsLum/doc/tools/SatVsLum/SatVsLum.html) in the format produced by the PixInsight Documentation Compiler.</p>
+</div>
+<br/>
+<br/>
+
+</div> <!-- contents -->
+
 </body>
 </html>

@@ -9,6 +9,10 @@ background, boost the mid-tones, protect the bright star cores.
   <img src="images/screenshot.jpg" width="800" alt="The SatVsLum curve editor next to its real-time preview of a nebula">
 </p>
 
+<p align="center">
+  <img src="images/dialog.png" width="658" alt="The SatVsLum process window with the default flat curve">
+</p>
+
 It is one of the modules of the [PI-Modules repository](../../README.md).
 
 ## Using it
@@ -98,5 +102,17 @@ doc/tools/SatVsLum the in-app documentation page
 SatVsLum makes no network connections, launches no external programs and
 stores no files outside the PixInsight installation.
 
+The full reference, with tips and troubleshooting, is the in-app page opened
+by *Browse Documentation* (`doc/tools/SatVsLum/SatVsLum.html`).
+
+## License
+
+Not yet chosen by the author. Until a `LICENSE` file is added, all rights are
+reserved. PCL itself is distributed under the PixInsight Class Library
+License.
+
 This product is based on software from the PixInsight project, developed by
 Pleiades Astrophoto and its contributors (https://pixinsight.com/).
+PCL is Copyright (c) 2003-2026 Pleiades Astrophoto S.L. All Rights Reserved; the
+full PCL license text is reproduced in the module's documentation page
+(`doc/tools/SatVsLum/SatVsLum.html`, section 7), which ships in every package.
