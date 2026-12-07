@@ -1,5 +1,6 @@
-# Builds and tests every module on every push and pull request, on macOS arm64
-# and Windows x64, each for the platforms listed in its module.cfg.
+# Builds and tests the modules a push or pull request changed, on macOS arm64
+# and Windows x64, each for the platforms listed in its module.cfg. A change
+# to the shared build files builds every module.
 #
 # The uploaded modules (<Module>-module-<platform>-<sha>) are UNSIGNED:
 # PixInsight signatures can only be made by PixInsight with the developer's
@@ -18,44 +19,87 @@ on:
 permissions:
   contents: read
 
+# Runs on main are never cancelled: each one may be the only build of a
+# module for its commit, and releases are made from those artifacts.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  # A module is built when the push or pull request changed something in its
+  # own folder, or one of the files shared by every module. Manual runs
+  # (workflow_dispatch) and pushes whose previous commit is unknown build all.
   list:
     name: List modules
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
+      any: ${{ steps.list.outputs.any }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - id: list
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os, re
+          import json, os, re, subprocess, sys
           def cfg(path, base=None):
               out = dict(base or {})
               for line in open(path, encoding="utf-8"):
                   m = re.match(r'^([A-Z_]+)="([^"]*)"', line)
                   if m: out[m.group(1)] = m.group(2)
               return out
+          def changed_files():
+              """Files changed by this event, or None if that cannot be told."""
+              event = os.environ.get("EVENT", "")
+              if event == "push":
+                  base = os.environ.get("BEFORE", "")
+                  spec = [base, "HEAD"]
+              elif event == "pull_request":
+                  base = os.environ.get("PR_BASE", "")
+                  spec = [base + "...HEAD"]
+              else:
+                  return None
+              if not re.fullmatch(r"[0-9a-f]{40}", base) or set(base) == {"0"}:
+                  return None  # new branch
+              r = subprocess.run(["git", "diff", "--name-only"] + spec, capture_output=True, text=True)
+              if r.returncode != 0:
+                  return None  # e.g. the previous commit was removed by a force push
+              return r.stdout.split("\n")
+          # Changes here affect every module.
+          SHARED = ("cmake/", "shared/", "scripts/", "repo.cfg", "build.sh", "build.ps1",
+                    ".github/workflows/build.yml")
+          def wanted(d, files):
+              if files is None:
+                  return True
+              return any(f.startswith(SHARED) or (f.startswith(d + "/") and not f.endswith(".md"))
+                         for f in files)
           repo = cfg("repo.cfg")
           dirs = sorted("modules/" + d for d in os.listdir("modules") if os.path.isfile("modules/%s/module.cfg" % d))
           runners = {"macosx-arm64": "macos-26", "windows-x64": "windows-2022"}
+          files = changed_files()
           include = []
           for d in dirs:
               c = cfg(d + "/module.cfg", repo)
               if c.get("ONNX") == "yes":
                   continue  # needs the ONNX Runtime library of an installed PixInsight
+              if not wanted(d, files):
+                  print("skipping %s: nothing changed in it" % d, file=sys.stderr)
+                  continue
               for p in c["PLATFORMS"].split():
                   include.append({"module": c["MODULE_NAME"], "dir": d, "platform": p, "os": runners[p]})
           print("matrix=" + json.dumps({"include": include}))
+          print("any=" + ("yes" if include else "no"))
           PY
 
   build:
     name: ${{ matrix.module }} (${{ matrix.platform }})
     needs: list
+    if: needs.list.outputs.any == 'yes'
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.list.outputs.matrix) }}

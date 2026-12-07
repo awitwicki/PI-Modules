@@ -56,9 +56,15 @@ selects another checkout. Each module builds into its own
 
 ## Continuous integration
 
-`.github/workflows/build.yml` builds every module in `modules/`, each on the
-platforms in its `PLATFORMS`, and uploads the unsigned modules as
-`<Module>-module-<platform>-<sha>`. The template is not built in CI: after
+`.github/workflows/build.yml` builds the modules in `modules/` that a push or
+pull request changed, each on the platforms in its `PLATFORMS`, and uploads
+the unsigned modules as `<Module>-module-<platform>-<sha>`. A module is built
+when something changed in its own folder (other than `*.md`) or in the shared
+files (`cmake/`, `shared/`, `scripts/`, `repo.cfg`, `build.sh`, `build.ps1`,
+the workflow itself); a manual run (Actions > build > Run workflow) builds
+all. So a commit has artifacts only for the modules it touched: release a
+module from the commit that changed it, or let `release.sh` fall back to its
+earlier build. Runs on `main` are not cancelled by a newer push. The template is not built in CI: after
 changing it or the shared build files, run `./build.sh templates/module`
 locally. Modules with `ONNX="yes"` are
 skipped: they need the ONNX Runtime library of an installed PixInsight.
